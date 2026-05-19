@@ -1,0 +1,23 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://bansalsangani18_db_user:Sau%401610@ac-qsfsovx-shard-00-00.234fjft.mongodb.net:27017,ac-qsfsovx-shard-00-01.234fjft.mongodb.net:27017,ac-qsfsovx-shard-00-02.234fjft.mongodb.net:27017/?ssl=true&replicaSet=atlas-wl0i76-shard-0&authSource=admin&appName=Cluster0
+      - JWT_SECRET=supersecretkey_smartleads
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
