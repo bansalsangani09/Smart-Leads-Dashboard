@@ -87,8 +87,7 @@ Create a `.env` file in the `backend/` directory:
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/smartleads
 JWT_SECRET=supersecretkey_smartleads
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=https://smart-leads-dashboard-tan.vercel.app
 ```
 
 ### Frontend Environment Variables (`frontend/.env`)
@@ -164,6 +163,6 @@ This launches:
 ---
 
 ## Live Demo Links
-* **Frontend Application**: *[Add your deployed Vercel/Netlify link here]*
+* **Frontend Application**: https://smart-leads-dashboard-tan.vercel.app
 * **Backend API Server**: https://smart-leads-dashboard-4xyj.onrender.com
 
