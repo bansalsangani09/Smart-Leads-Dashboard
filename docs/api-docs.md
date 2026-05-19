@@ -3,7 +3,7 @@
 The Smart Leads Dashboard backend is built using Express.js, TypeScript, and MongoDB.
 
 ## Base URL
-`http://localhost:5000/api`
+`https://smart-leads-dashboard-4xyj.onrender.com/api`
 
 ---
 

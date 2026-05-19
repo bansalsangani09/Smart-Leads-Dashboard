@@ -94,7 +94,7 @@ CLIENT_URL=http://localhost:5173
 ### Frontend Environment Variables (`frontend/.env`)
 Create a `.env` file in the `frontend/` directory:
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=https://smart-leads-dashboard-4xyj.onrender.com/api
 ```
 
 ---
@@ -165,4 +165,5 @@ This launches:
 
 ## Live Demo Links
 * **Frontend Application**: *[Add your deployed Vercel/Netlify link here]*
-* **Backend API Server**: *[Add your deployed Render/Heroku link here]*
+* **Backend API Server**: https://smart-leads-dashboard-4xyj.onrender.com
+

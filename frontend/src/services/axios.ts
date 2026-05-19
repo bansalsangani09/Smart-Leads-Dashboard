@@ -2,7 +2,7 @@ import axios from 'axios';
 import { tokenService } from './tokenService';
 
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://smart-leads-dashboard-4xyj.onrender.com/api',
   headers: {
     'Content-Type': 'application/json',
   },
