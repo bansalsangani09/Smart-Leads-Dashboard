@@ -1,4 +1,4 @@
-# Smart Leads Dashboard
+# GigFlow – Smart Leads Dashboard
 
 A full-stack, enterprise-grade Lead Management application featuring role-based access control (RBAC), a real-time agent leaderboard, search, server-side pagination, filters, and dynamic dark mode. Built with the MERN Stack and strictly structured around Clean Architecture.
 
