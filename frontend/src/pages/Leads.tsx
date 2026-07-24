@@ -14,6 +14,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { SkeletonTable } from '../components/leads/SkeletonTable';
 import { Plus, Download } from 'lucide-react';
 import type { Lead } from '../types/lead.types';
+import { Footer } from '../components/layout/Footer';
 import toast from 'react-hot-toast';
 
 interface LeadsProps {
@@ -238,6 +239,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
           </div>
         </div>
       </Modal>
+      <Footer />
     </div>
   );
 };

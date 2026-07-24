@@ -5,6 +5,7 @@ import { Loader } from '../components/common/Loader';
 import { Sidebar } from '../components/layout/Sidebar';
 import { Navbar } from '../components/layout/Navbar';
 import { BarChart, Users, Star, Award, TrendingUp } from 'lucide-react';
+import { Footer } from '../components/layout/Footer';
 
 interface DashboardProps {
   toggleDarkMode: () => void;
@@ -133,6 +134,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ toggleDarkMode, darkMode }
           )}
         </main>
       </div>
+      <Footer />
     </div>
   );
 };

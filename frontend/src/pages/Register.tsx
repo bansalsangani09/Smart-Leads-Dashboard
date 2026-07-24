@@ -5,6 +5,7 @@ import { authApi } from '../api/authApi';
 import { registerSchema } from '../validations/authSchema';
 import { Input } from '../components/common/Input';
 import { Button } from '../components/common/Button';
+import { Footer } from '../components/layout/Footer';
 import { UserPlus } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -129,6 +130,7 @@ export const Register: React.FC = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

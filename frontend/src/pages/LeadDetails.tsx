@@ -6,6 +6,7 @@ import { Sidebar } from '../components/layout/Sidebar';
 import { Navbar } from '../components/layout/Navbar';
 import { Loader } from '../components/common/Loader';
 import { ArrowLeft } from 'lucide-react';
+import { Footer } from '../components/layout/Footer';
 import { getStatusColor, formatDate } from '../utils/helpers';
 
 interface LeadDetailsProps {
@@ -74,6 +75,7 @@ export const LeadDetails: React.FC<LeadDetailsProps> = ({ toggleDarkMode, darkMo
           ) : null}
         </main>
       </div>
+      <Footer />
     </div>
   );
 };
