@@ -30,13 +30,13 @@ export const LeadDetails: React.FC<LeadDetailsProps> = ({ toggleDarkMode, darkMo
       <div className="flex">
         <Sidebar />
         
-        <main className="flex-1 p-6 md:p-8 max-w-3xl mx-auto">
+        <main className="flex-1 p-6 md:p-8 max-w-3xl mx-auto animate-page-entrance">
           <div className="mb-6">
             <Link
               to="/leads"
-              className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+              className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 group transition-colors duration-200"
             >
-              <ArrowLeft size={16} className="mr-2" /> Back to Leads
+              <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-0.5 transition-transform duration-200" /> Back to Leads
             </Link>
           </div>
 
@@ -47,7 +47,7 @@ export const LeadDetails: React.FC<LeadDetailsProps> = ({ toggleDarkMode, darkMo
               Lead details failed to load.
             </div>
           ) : lead ? (
-            <div className="bg-white dark:bg-gray-800 shadow rounded-lg border dark:border-gray-700 transition-colors overflow-hidden">
+            <div className="bg-white dark:bg-gray-800 shadow-sm rounded-xl border border-gray-200 dark:border-gray-700 transition-colors overflow-hidden">
               <div className="px-6 py-5 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900 dark:text-white">{lead.name}</h2>
@@ -59,15 +59,15 @@ export const LeadDetails: React.FC<LeadDetailsProps> = ({ toggleDarkMode, darkMo
               </div>
               <div className="px-6 py-5 space-y-4">
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase">Lead Source</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Lead Source</h4>
                   <p className="mt-1 text-sm text-gray-900 dark:text-white">{lead.source}</p>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase">Created By</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Created By</h4>
                   <p className="mt-1 text-sm text-gray-900 dark:text-white">{lead.createdBy?.name || 'Unknown'}</p>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase">Created At</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Created At</h4>
                   <p className="mt-1 text-sm text-gray-900 dark:text-white">{formatDate(lead.createdAt)}</p>
                 </div>
               </div>

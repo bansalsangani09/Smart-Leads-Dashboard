@@ -24,7 +24,22 @@ const App: React.FC = () => {
 
   return (
     <Router>
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3000,
+          style: {
+            background: 'rgba(15, 23, 42, 0.88)',
+            color: '#ffffff',
+            backdropFilter: 'blur(8px)',
+            borderRadius: '12px',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
+            fontSize: '13px',
+            fontWeight: 500,
+            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)',
+          },
+        }}
+      />
       <AppRoutes toggleDarkMode={toggleDarkMode} darkMode={darkMode} />
     </Router>
   );

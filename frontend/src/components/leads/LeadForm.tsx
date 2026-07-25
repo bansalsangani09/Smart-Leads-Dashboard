@@ -107,7 +107,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ onSubmit, initialData, isLoa
           name="status"
           value={formData.status}
           onChange={handleChange}
-          className="block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:bg-gray-700 dark:text-white"
+          className="block w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 sm:text-sm dark:bg-gray-700 dark:text-white cursor-pointer transition-all duration-200"
         >
           <option value="New">New</option>
           <option value="Contacted">Contacted</option>
@@ -126,7 +126,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ onSubmit, initialData, isLoa
           value={formData.source}
           onChange={handleChange}
           disabled={isSalesUser}
-          className="block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm dark:bg-gray-700 dark:text-white"
+          className="block w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 sm:text-sm dark:bg-gray-700 dark:text-white cursor-pointer transition-all duration-200"
         >
           <option value="Website">Website</option>
           <option value="Instagram">Instagram</option>

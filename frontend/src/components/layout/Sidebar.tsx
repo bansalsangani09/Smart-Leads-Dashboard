@@ -12,10 +12,10 @@ export const Sidebar: React.FC = () => {
         <NavLink
           to="/dashboard"
           className={({ isActive }) =>
-            `flex items-center px-4 py-2.5 text-sm font-medium rounded-md transition-colors ${
+            `flex items-center px-4 py-2.5 text-sm rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
               isActive
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400'
-                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white'
+                ? 'bg-indigo-50/80 text-indigo-700 font-semibold dark:bg-indigo-950/50 dark:text-indigo-300'
+                : 'text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700/50 dark:hover:text-white'
             }`
           }
         >
@@ -26,10 +26,10 @@ export const Sidebar: React.FC = () => {
         <NavLink
           to="/leads"
           className={({ isActive }) =>
-            `flex items-center px-4 py-2.5 text-sm font-medium rounded-md transition-colors ${
+            `flex items-center px-4 py-2.5 text-sm rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
               isActive
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400'
-                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white'
+                ? 'bg-indigo-50/80 text-indigo-700 font-semibold dark:bg-indigo-950/50 dark:text-indigo-300'
+                : 'text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700/50 dark:hover:text-white'
             }`
           }
         >
@@ -41,7 +41,7 @@ export const Sidebar: React.FC = () => {
       {user && (
         <div className="border-t border-gray-200 dark:border-gray-700 pt-4 flex items-center">
           <div className="flex-shrink-0">
-            <div className="h-9 w-9 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div className="h-9 w-9 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 ring-2 ring-white dark:ring-gray-800">
               <UserCheck size={18} />
             </div>
           </div>

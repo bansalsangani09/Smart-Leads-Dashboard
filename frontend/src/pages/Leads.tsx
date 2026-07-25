@@ -133,7 +133,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
       <div className="flex">
         <Sidebar />
         
-        <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto">
+        <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto animate-page-entrance">
           <div className="flex flex-col md:flex-row justify-between items-center mb-6">
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Leads Management</h1>
@@ -144,7 +144,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
               {user?.role === 'Admin' && (
                 <button
                   onClick={handleExport}
-                  className="flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 transition-colors"
+                  className="flex items-center px-4 py-2.5 bg-white border border-gray-300 rounded-lg shadow-sm text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:scale-[1.02] active:scale-[0.98] dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 transition-all duration-200"
                 >
                   <Download size={16} className="mr-2" /> Export CSV
                 </button>
@@ -156,7 +156,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
                     setEditingLead(undefined);
                     setIsModalOpen(true);
                   }}
-                  className="flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+                  className="flex items-center px-4 py-2.5 bg-indigo-600 border border-transparent rounded-lg shadow-sm shadow-indigo-600/20 text-sm font-semibold text-white hover:bg-indigo-500 hover:shadow-md hover:shadow-indigo-600/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 >
                   <Plus size={16} className="mr-2" /> Add Lead
                 </button>
@@ -180,7 +180,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
           ) : leads.length === 0 ? (
             <EmptyState />
           ) : (
-            <div className="bg-white dark:bg-gray-800 shadow rounded-lg transition-colors overflow-hidden">
+            <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-xl transition-colors overflow-hidden">
               <LeadsTable
                 leads={leads}
                 onEdit={handleEdit}
@@ -225,14 +225,14 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
           <div className="flex justify-end space-x-3">
             <button
               onClick={() => setDeletingLeadId(null)}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              className="px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
             >
               Cancel
             </button>
             <button
               onClick={confirmDelete}
               disabled={deleteMutation.isPending}
-              className="px-4 py-2 bg-red-650 hover:bg-red-700 border border-transparent rounded-md text-sm font-medium text-white disabled:opacity-50 transition-colors"
+              className="px-4 py-2.5 bg-red-600 hover:bg-red-500 border border-transparent rounded-lg text-sm font-semibold text-white shadow-sm shadow-red-600/20 disabled:opacity-50 transition-all duration-200"
             >
               {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
             </button>

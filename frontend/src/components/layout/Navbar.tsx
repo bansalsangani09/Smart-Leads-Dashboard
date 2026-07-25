@@ -32,9 +32,12 @@ export const Navbar: React.FC<NavbarProps> = ({ toggleDarkMode, darkMode }) => {
           <div className="flex items-center space-x-4">
             <button
               onClick={toggleDarkMode}
-              className="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+              className="p-2 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700/80 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all duration-200 ease-out"
+              aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+              <div className="transition-transform duration-300 ease-out hover:rotate-12">
+                {darkMode ? <Sun size={20} className="text-amber-400 animate-in fade-in duration-200" /> : <Moon size={20} className="animate-in fade-in duration-200" />}
+              </div>
             </button>
 
             {user && (
@@ -45,10 +48,11 @@ export const Navbar: React.FC<NavbarProps> = ({ toggleDarkMode, darkMode }) => {
                 </div>
                 <button
                   onClick={logout}
-                  className="flex items-center space-x-2 text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 transition-colors"
+                  className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-gray-500 hover:text-rose-600 hover:bg-rose-50 dark:text-gray-400 dark:hover:text-rose-400 dark:hover:bg-rose-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 transition-all duration-200"
+                  aria-label="Logout account"
                 >
                   <LogOut size={18} />
-                  <span className="hidden sm:inline text-sm">Logout</span>
+                  <span className="hidden sm:inline text-sm font-semibold">Logout</span>
                 </button>
               </div>
             )}
