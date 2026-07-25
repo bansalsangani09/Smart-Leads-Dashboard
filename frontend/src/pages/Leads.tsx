@@ -127,24 +127,31 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200 relative overflow-hidden">
+      {/* Ambient AI Background Overlay */}
+      <div
+        className="fixed inset-0 bg-cover bg-center opacity-10 dark:opacity-20 pointer-events-none mix-blend-luminosity scale-105"
+        style={{ backgroundImage: `url('/auth_bg.png')` }}
+      />
+      <div className="fixed inset-0 bg-gradient-to-b from-indigo-500/5 via-transparent to-transparent pointer-events-none" />
+
       <Navbar toggleDarkMode={toggleDarkMode} darkMode={darkMode} />
       
-      <div className="flex">
+      <div className="flex relative z-10">
         <Sidebar />
         
         <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto animate-page-entrance">
           <div className="flex flex-col md:flex-row justify-between items-center mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Leads Management</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">View and manage all registered leads.</p>
+              <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white">Leads Management</h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">View and manage all registered leads across your sales channels.</p>
             </div>
             
             <div className="flex space-x-3 mt-4 md:mt-0">
               {user?.role === 'Admin' && (
                 <button
                   onClick={handleExport}
-                  className="flex items-center px-4 py-2.5 bg-white border border-gray-300 rounded-lg shadow-sm text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:scale-[1.02] active:scale-[0.98] dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 transition-all duration-200"
+                  className="flex items-center px-4 py-2.5 bg-white/80 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 rounded-xl shadow-xs text-sm font-semibold text-gray-700 hover:bg-gray-100 hover:scale-[1.02] active:scale-[0.98] dark:text-gray-200 dark:hover:bg-gray-700 transition-all duration-200"
                 >
                   <Download size={16} className="mr-2" /> Export CSV
                 </button>
@@ -156,7 +163,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
                     setEditingLead(undefined);
                     setIsModalOpen(true);
                   }}
-                  className="flex items-center px-4 py-2.5 bg-indigo-600 border border-transparent rounded-lg shadow-sm shadow-indigo-600/20 text-sm font-semibold text-white hover:bg-indigo-500 hover:shadow-md hover:shadow-indigo-600/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                  className="flex items-center px-4.5 py-2.5 bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 font-bold text-sm"
                 >
                   <Plus size={16} className="mr-2" /> Add Lead
                 </button>
@@ -180,7 +187,7 @@ export const Leads: React.FC<LeadsProps> = ({ toggleDarkMode, darkMode }) => {
           ) : leads.length === 0 ? (
             <EmptyState />
           ) : (
-            <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-xl transition-colors overflow-hidden">
+            <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl shadow-2xl border border-gray-200/80 dark:border-gray-800/80 rounded-2xl transition-colors overflow-hidden">
               <LeadsTable
                 leads={leads}
                 onEdit={handleEdit}

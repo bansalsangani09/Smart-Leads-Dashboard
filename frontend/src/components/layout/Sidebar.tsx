@@ -7,7 +7,7 @@ export const Sidebar: React.FC = () => {
   const { user } = useAuth();
 
   return (
-    <aside className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-[calc(100vh-4rem)] flex flex-col p-4 transition-colors duration-200 hidden md:flex">
+    <aside className="w-64 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200/80 dark:border-gray-800/80 sticky top-16 h-[calc(100vh-4rem)] flex flex-col p-4 transition-colors duration-200 hidden md:flex z-30">
       <nav className="space-y-1 flex-1">
         <NavLink
           to="/dashboard"

@@ -28,10 +28,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ toggleDarkMode, darkMode }
   const conversionRate = totalLeads ? Math.round((statusCounts.Qualified / totalLeads) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200 relative overflow-hidden">
+      {/* Ambient AI Background Overlay */}
+      <div
+        className="fixed inset-0 bg-cover bg-center opacity-10 dark:opacity-20 pointer-events-none mix-blend-luminosity scale-105"
+        style={{ backgroundImage: `url('/auth_bg.png')` }}
+      />
+      <div className="fixed inset-0 bg-gradient-to-b from-indigo-500/5 via-transparent to-transparent pointer-events-none" />
+
       <Navbar toggleDarkMode={toggleDarkMode} darkMode={darkMode} />
       
-      <div className="flex">
+      <div className="flex relative z-10">
         <Sidebar />
         
         <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto animate-page-entrance">
