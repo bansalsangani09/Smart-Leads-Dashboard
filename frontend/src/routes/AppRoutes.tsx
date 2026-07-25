@@ -15,8 +15,8 @@ interface AppRoutesProps {
 export const AppRoutes: React.FC<AppRoutesProps> = ({ toggleDarkMode, darkMode }) => {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login toggleDarkMode={toggleDarkMode} darkMode={darkMode} />} />
+      <Route path="/register" element={<Register toggleDarkMode={toggleDarkMode} darkMode={darkMode} />} />
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
